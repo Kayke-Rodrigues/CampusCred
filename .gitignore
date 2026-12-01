@@ -1,0 +1,25 @@
+# Variaveis de ambiente e credenciais
+.env
+.env.local
+*.secret
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+
+# Oracle e logs
+*.log
+*.trc
+*.bak
+sqlnet.log
+oradata/
+
+# IDE e SO
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

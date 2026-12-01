@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: campuscred-tsi
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT --proxy-headers
+    healthCheckPath: /api/health
+    envVars:
+      - key: ORACLE_DSN
+        sync: false
+      - key: ORACLE_USER
+        value: CAMPUSCRED
+      - key: ORACLE_PASSWORD
+        sync: false
