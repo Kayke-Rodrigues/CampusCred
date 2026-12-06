@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CampusCred — Gestão de Eventos, Presença e Certificados · IFSP Araraquara</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/styles.css?v=20261201b" />
+</head>
+<body>
+  <!-- Faixa superior técnica -->
+  <div class="utility-strip">
+    <div class="shell utility-inner">
+      <div class="utility-left">
+        <span class="mono-tag">IFSP · CAMPUS ARARAQUARA</span>
+        <span class="sep">/</span>
+        <span class="mono-tag">ORACLE PL/SQL + FASTAPI</span>
+      </div>
+      <div class="utility-right">
+        <label class="demo-switch" title="Habilita ações extras para forçar exceções ORA-20005 e ORA-20006 ao vivo">
+          <input type="checkbox" id="toggle-demo-mode" />
+          <span class="switch-track"><span class="switch-thumb"></span></span>
+          <span class="switch-label">Modo Demo</span>
+        </label>
+        <div id="db-status-pill" class="db-pill is-loading">
+          <span class="pulse-dot"></span>
+          <span id="db-status-text">Conectando ao Oracle...</span>
+        </div>
+        <button id="btn-refresh-all" class="btn-utility" type="button" title="Recarregar dados do banco Oracle">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/>
+            <path d="M3 3v5h5"/>
+            <path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/>
+            <path d="M16 16h5v5"/>
+          </svg>
+          <span>Sincronizar</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Masthead editorial com telemetria integrada -->
+  <header class="masthead">
+    <div class="shell masthead-inner">
+      <div class="brand-lockup">
+        <h1 class="wordmark">CampusCred<span class="wordmark-dot">.</span></h1>
+        <p class="tagline">Controle transacional de vagas, lista de espera, frequência e certificação acadêmica.</p>
+      </div>
+
+      <dl class="telemetry-strip" aria-label="Indicadores em tempo real do banco Oracle">
+        <div class="telemetry-cell">
+          <dt>Atividades</dt>
+          <dd id="kpi-atividades">—</dd>
+        </div>
+        <div class="telemetry-cell">
+          <dt>Confirmados / Fila</dt>
+          <dd id="kpi-inscricoes">—</dd>
+        </div>
+        <div class="telemetry-cell">
+          <dt>Certificados</dt>
+          <dd id="kpi-certificados">—</dd>
+        </div>
+        <div class="telemetry-cell">
+          <dt>Auditoria / Erros</dt>
+          <dd id="kpi-observabilidade">—</dd>
+        </div>
+      </dl>
+    </div>
+  </header>
+
+  <!-- Corpo em grade assimétrica: Rail Editorial + Workspace -->
+  <div class="shell workspace-layout">
+    <aside class="side-rail">
+      <nav class="chapter-nav" role="tablist" aria-label="Módulos do sistema">
+        <button class="chapter-btn active" data-tab="catalogo" role="tab" type="button">
+          <span class="chapter-num">01</span>
+          <span class="chapter-text">
+            <strong>Programação &amp; Vagas</strong>
+            <small>Inscrição e lista de espera</small>
+          </span>
+        </button>
+        <button class="chapter-btn" data-tab="inscricoes" role="tab" type="button">
+          <span class="chapter-num">02</span>
+          <span class="chapter-text">
+            <strong>Inscrições &amp; Fila</strong>
+            <small>Cancelamento e promoção</small>
+          </span>
+        </button>
+        <button class="chapter-btn" data-tab="chamada" role="tab" type="button">
+          <span class="chapter-num">03</span>
+          <span class="chapter-text">
+            <strong>Chamada &amp; Certificados</strong>
+            <small>Frequência ≥ 75% e validação</small>
+          </span>
+        </button>
+        <button class="chapter-btn" data-tab="auditoria" role="tab" type="button">
+          <span class="chapter-num">04</span>
+          <span class="chapter-text">
+            <strong>Auditoria &amp; Log Oracle</strong>
+            <small>Trigger + Autonomous Tx</small>
+          </span>
+        </button>
+      </nav>
+
+      <!-- Seletor persistente de Participante Ativo -->
+      <section class="actor-card" aria-label="Participante selecionado para inscrições">
+        <div class="actor-head">
+          <span class="micro-label">Participante em foco</span>
+          <span id="actor-status-tag" class="tag tag-neutral">—</span>
+        </div>
+        <label class="sr-only" for="select-participante">Selecionar participante</label>
+        <select id="select-participante" class="actor-select"></select>
+        <div id="actor-meta" class="actor-meta"></div>
+      </section>
+
+      <!-- Guia rápido de exceções (visível apenas no Modo Demo) -->
+      <section id="demo-hints-bar" class="demo-drawer hidden" aria-label="Atalhos de demonstração">
+        <span class="micro-label">Roteiro de exceções ao vivo</span>
+        <ul class="demo-list">
+          <li><strong>ORA-20004</strong> · P1 (Kayke) → Ativ. #3</li>
+          <li><strong>LISTA_ESPERA</strong> · Ativ. #2 já lotada</li>
+          <li><strong>ORA-20002</strong> · P10 (Bruno Inativo)</li>
+          <li><strong>ORA-20005</strong> · Ativ. #5 (Encerrada)</li>
+          <li><strong>ORA-20007</strong> · Certificar Ativ. #6</li>
+        </ul>
+      </section>
+    </aside>
+
+    <main class="stage">
+      <!-- Recibo / Despacho transacional ao vivo do Oracle -->
+      <section id="feedback-banner" class="dispatch hidden" role="status" aria-live="polite">
+        <div class="dispatch-body">
+          <div class="dispatch-top">
+            <span id="feedback-badge" class="tag"></span>
+            <strong id="feedback-title" class="dispatch-title"></strong>
+          </div>
+          <p id="feedback-message" class="dispatch-msg"></p>
+          <pre id="feedback-oracle-raw" class="oracle-trace hidden"></pre>
+        </div>
+        <div class="dispatch-actions">
+          <button id="btn-go-logs" class="btn-outline btn-sm hidden" type="button">Inspecionar LOG_ERRO →</button>
+          <button id="btn-close-banner" class="btn-close" type="button" aria-label="Fechar aviso">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M18 6 6 18M6 6l12 12"/>
+            </svg>
+          </button>
+        </div>
+      </section>
+
+      <!-- 01 · PROGRAMAÇÃO & VAGAS                                          -->
+      <section id="tab-catalogo" class="view-panel active">
+        <header class="view-header">
+          <div>
+            <span class="kicker">Módulo 01 · VW_ATIVIDADES_LOTACAO &amp; PKG_CAMPUSCRED.prc_inscrever_participante</span>
+            <h2>Programação da Semana</h2>
+          </div>
+          <div class="legend-inline">
+            <span><i class="seat-dot is-taken"></i> Ocupada</span>
+            <span><i class="seat-dot is-open"></i> Livre</span>
+            <span><i class="seat-dot is-wait"></i> Fila</span>
+          </div>
+        </header>
+
+        <div id="atividades-grid" class="schedule-list"></div>
+      </section>
+
+      <!-- 02 · INSCRIÇÕES & FILA DE ESPERA                                  -->
+      <section id="tab-inscricoes" class="view-panel">
+        <header class="view-header">
+          <div>
+            <span class="kicker">Módulo 02 · PKG_CAMPUSCRED.prc_cancelar_inscricao (Cursor FIFO + Promoção)</span>
+            <h2>Registro de Inscrições &amp; Fila</h2>
+          </div>
+          <div class="inline-filter">
+            <label for="filtro-atividade-insc">Atividade</label>
+            <select id="filtro-atividade-insc"></select>
+          </div>
+        </header>
+
+        <div class="paper-sheet">
+          <div class="table-scroll">
+            <table class="ledger-table">
+              <thead>
+                <tr>
+                  <th>Inscrição</th>
+                  <th>Atividade</th>
+                  <th>Participante</th>
+                  <th>Status</th>
+                  <th>Fila</th>
+                  <th>Freq.</th>
+                  <th class="col-right">Ação</th>
+                </tr>
+              </thead>
+              <tbody id="tbody-inscricoes"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 03 · CHAMADA & CERTIFICADOS                                       -->
+      <section id="tab-chamada" class="view-panel">
+        <header class="view-header">
+          <div>
+            <span class="kicker">Módulo 03 · fnc_calcular_percentual_presenca &amp; prc_emitir_certificados_atividade</span>
+            <h2>Diário de Presença &amp; Certificação</h2>
+          </div>
+          <div class="chamada-controls">
+            <label class="sr-only" for="select-atividade-chamada">Escolher atividade</label>
+            <select id="select-atividade-chamada"></select>
+            <button id="btn-emitir-certificados" class="btn-ink" type="button">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="8" r="6"/>
+                <path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/>
+              </svg>
+              <span>Emitir Certificados (≥ 75%)</span>
+            </button>
+          </div>
+        </header>
+
+        <section class="paper-sheet">
+          <div class="sheet-bar">
+            <div>
+              <h3 id="chamada-titulo">Lista de Chamada</h3>
+              <p id="chamada-subtitulo" class="sheet-sub"></p>
+            </div>
+            <span class="mono-note">Clique em P / F para gravar em PRESENCA</span>
+          </div>
+          <div id="chamada-tabela-wrap" class="table-scroll"></div>
+        </section>
+
+        <div class="cert-grid">
+          <section class="paper-sheet">
+            <div class="sheet-bar">
+              <div>
+                <h3>Validação Pública de Credencial</h3>
+                <p class="sheet-sub">Verifica autenticidade na view <code>VW_CERTIFICADOS_EMITIDOS</code></p>
+              </div>
+            </div>
+            <form id="form-validar-cert" class="verify-form">
+              <input type="text" id="input-codigo-cert" placeholder="CCR-2026-005-00013-SEED01" autocomplete="off" required />
+              <button type="submit" class="btn-terracotta">Verificar</button>
+            </form>
+            <div id="resultado-validacao" class="credential-result hidden"></div>
+          </section>
+
+          <section class="paper-sheet">
+            <div class="sheet-bar">
+              <div>
+                <h3>Certificados Homologados</h3>
+                <p class="sheet-sub">Selecione um código para inspecionar a credencial ao lado</p>
+              </div>
+            </div>
+            <div class="table-scroll">
+              <table class="ledger-table compact">
+                <thead>
+                  <tr>
+                    <th>Código</th>
+                    <th>Participante</th>
+                    <th>Atividade</th>
+                    <th class="col-right">Apuração</th>
+                  </tr>
+                </thead>
+                <tbody id="tbody-certificados"></tbody>
+              </table>
+            </div>
+          </section>
+        </div>
+      </section>
+
+      <!-- 04 · AUDITORIA & LOG ORACLE                                       -->
+      <section id="tab-auditoria" class="view-panel">
+        <header class="view-header">
+          <div>
+            <span class="kicker">Módulo 04 · Observabilidade em Tempo Real no Banco Oracle</span>
+            <h2>Trilha de Auditoria &amp; Console de Exceções</h2>
+          </div>
+        </header>
+
+        <div class="obs-grid">
+          <section class="paper-sheet">
+            <div class="sheet-bar">
+              <div>
+                <h3>AUDITORIA_INSCRICAO</h3>
+                <p class="sheet-sub">Disparada por <code>TRG_INSCRICAO_AUDITORIA</code> (AFTER INSERT / UPDATE)</p>
+              </div>
+              <span id="badge-count-audit" class="count-chip">0</span>
+            </div>
+            <div id="timeline-auditoria" class="audit-timeline"></div>
+          </section>
+
+          <section class="console-sheet">
+            <div class="console-bar">
+              <div>
+                <h3>LOG_ERRO</h3>
+                <p>Persistido via <code>PRAGMA AUTONOMOUS_TRANSACTION</code> pós-ROLLBACK</p>
+              </div>
+              <span id="badge-count-logs" class="count-chip is-err">0</span>
+            </div>
+            <div id="console-logs" class="log-stream"></div>
+          </section>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <span>CampusCred · Projeto Final ARQDBA2 (TSI — IFSP Araraquara)</span>
+      <span>Kayke Rodrigues (AQ3036804) &amp; Eduardo Silva (AQ3036995)</span>
+    </div>
+  </footer>
+
+  <script src="/static/app.js?v=20261201b"></script>
+</body>
+</html>
