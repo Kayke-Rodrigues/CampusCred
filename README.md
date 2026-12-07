@@ -86,7 +86,8 @@ Acesse no navegador: **http://127.0.0.1:8000** (documentação Swagger automáti
 ## Documentação (`docs/`)
 
 - [01_der_e_normalizacao.md](docs/01_der_e_normalizacao.md) — DER conceitual/lógico (Mermaid) e justificativa 1FN → 2FN → 3FN.
-- [der_campuscred.png](docs/der_campuscred.png) / [der_campuscred.svg](docs/der_campuscred.svg) — Imagem oficial do DER em alta resolução.
+- [der_conceitual_campuscred.png](docs/der_conceitual_campuscred.png) / [der_conceitual_campuscred.svg](docs/der_conceitual_campuscred.svg) — Imagem oficial do **DER Conceitual** (entidades, losangos e cardinalidades).
+- [der_campuscred.png](docs/der_campuscred.png) / [der_campuscred.svg](docs/der_campuscred.svg) — Imagem oficial do **DER Lógico** (10 tabelas 3FN, PK/FK/UK e tipos Oracle).
 - [02_dicionario_dados.md](docs/02_dicionario_dados.md) — Dicionário completo das 10 tabelas, 3 views e 12 índices justificados.
 - [03_relatorio_tecnico.md](docs/03_relatorio_tecnico.md) — Problema, arquitetura, decisões técnicas, limitações, papéis da dupla e declaração de uso de IA.
 

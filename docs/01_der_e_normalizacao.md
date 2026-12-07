@@ -1,8 +1,12 @@
 # CampusCred — Modelagem de Dados (DER Conceitual, Lógico e 3FN)
 
-Este documento apresenta o **Diagrama Entidade-Relacionamento (DER)** conceitual e lógico do **CampusCred** (esquema Oracle `CAMPUSCRED`) e a justificativa de normalização até a **Terceira Forma Normal (3FN)**, em total correspondência com [01_ddl_drop_create.sql](../sql/01_ddl_drop_create.sql).
+Este documento apresenta os diagramas **DER Conceitual** e **DER Lógico** do **CampusCred** (esquema Oracle `CAMPUSCRED`) e a justificativa de normalização até a **Terceira Forma Normal (3FN)**, em total correspondência com [01_ddl_drop_create.sql](../sql/01_ddl_drop_create.sql).
 
-![DER CampusCred (10 Tabelas 3FN)](der_campuscred.png)
+### Modelo Conceitual (Entidades, Relacionamentos e Cardinalidades)
+![DER Conceitual CampusCred](der_conceitual_campuscred.png)
+
+### Modelo Lógico (10 Tabelas 3FN, Chaves PK/FK/UK e Tipos Oracle)
+![DER Lógico CampusCred](der_campuscred.png)
 
 ---
 
