@@ -69,6 +69,8 @@ flowchart LR
 | **Crescimento contínuo de `AUDITORIA_INSCRICAO` e `LOG_ERRO`** | Ao longo de anos de eventos, tabelas de auditoria/log cresceriam indefinidamente. | Aplicar particionamento por intervalo de data (*Range Partitioning*) e política de expurgo/arquivamento anual. |
 | **Reativação de inscrição cancelada preserva o mesmo `id_inscricao`** | Simplifica a `UNIQUE (id_atividade, id_participante)`, mas exige cuidado ao reabrir inscrições após chamadas já lançadas. | Em produção, avaliar tabela de histórico de ciclos ou limpar/versionar presenças anteriores em caso de reativação. |
 
+**Cuidados com a reinicialização do banco:** o script `sql/01_ddl_drop_create.sql` remove as tabelas existentes com `DROP TABLE ... PURGE` antes de recriá-las. A reinicialização deve ser restrita ao ambiente de desenvolvimento ou demonstração, após verificar o esquema e a instância de destino. Para preservar dados existentes, faça backup e utilize migrações incrementais em vez de executar o DDL de recriação.
+
 ---
 
 ## 5. Papéis da Equipe (Dupla)
@@ -84,5 +86,6 @@ flowchart LR
 
 Em conformidade com as regras da disciplina:
 - **Ferramenta utilizada:** Google Antigravity (assistente de desenvolvimento baseado em LLM).
+- **Apoio complementar:** ChatGPT auxiliou na revisão documental dos cuidados com a reinicialização do banco, sem alterações no código ou execução dos testes.
 - **Finalidades:** Apoio pontual na revisão de sintaxe SQL/PL/SQL, ajustes de interface web e revisão da documentação técnica.
 - **Validação e autoria da equipe:** Todo o banco, regras de negócio, consultas, testes e integração foram executados, depurados e validados pela dupla no Oracle Database, com total compreensão do código para a defesa oral.
