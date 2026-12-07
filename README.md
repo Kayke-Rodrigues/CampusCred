@@ -6,6 +6,11 @@ Projeto Final da disciplina **Banco de Dados 2 (ARQDBA2 – TSI)** — Profª Re
 - **Kayke Rodrigues** — Prontuário `AQ3036804`
 - **Eduardo Silva** — Prontuário `AQ3036995`
 
+**Acesso Online (Deploy em Nuvem):**
+- **Aplicação Web:** https://104-131-179-190.sslip.io
+- **Documentação da API (Swagger):** https://104-131-179-190.sslip.io/docs
+- **Infraestrutura em nuvem:** VPS Ubuntu (DigitalOcean) rodando Docker com **Oracle 23ai Free (`FREEPDB1`)** em rede privada, **FastAPI (`python-oracledb` thin mode)** e proxy reverso **Caddy** com HTTPS automático.
+
 ## Sobre o Problema
 
 Em eventos acadêmicos do campus, o controle manual via planilhas gera superlotação de salas, choque de horários entre atividades simultâneas, perda de vagas quando há desistências e atraso ou inconsistência na emissão de certificados.

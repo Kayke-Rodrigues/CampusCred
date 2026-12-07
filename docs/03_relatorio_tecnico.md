@@ -38,7 +38,7 @@ flowchart LR
 
 - **Camada de Dados (Oracle Database):** Concentra a integridade referencial, regras de negócio críticas (`PKG_CAMPUSCRED`), controle de concorrência (`SELECT ... FOR UPDATE`), auditoria automática (`TRG_INSCRICAO_AUDITORIA`), log persistente de falhas (`prc_registrar_log_erro`) e segurança por roles (`RL_CAMPUSCRED_LEITURA` e `RL_CAMPUSCRED_APP`).
 - **Camada de Aplicação (`app/`):** API REST em **Python 3.12 + FastAPI** conectada via **`python-oracledb` em modo thin** (sem necessidade de Oracle Instant Client). O backend não duplica regras de negócio críticas: invoca diretamente `PKG_CAMPUSCRED` via `cursor.callproc` e traduz códigos reais `ORA-200xx` em respostas HTTP claras para a interface web.
-- **Portabilidade:** Testado nativamente em **Oracle 21c XE (`XEPDB1`)** e acompanhado de [docker-compose.yml](../docker-compose.yml) com **Oracle 23ai Free (`gvenzl/oracle-free:23-slim-faststart`)**.
+- **Portabilidade e Deploy em Nuvem:** Testado nativamente em **Oracle 21c XE (`XEPDB1`)**, acompanhado de [docker-compose.yml](../docker-compose.yml) com **Oracle 23ai Free** e publicado online com HTTPS em **https://104-131-179-190.sslip.io** (VPS Linux rodando containers isolados de Oracle 23ai Free em rede privada sem porta 1521 exposta, FastAPI não-root e Caddy HTTPS).
 
 ---
 
