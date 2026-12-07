@@ -24,8 +24,6 @@ BEGIN
 END;
 /
 
-PROMPT [1/3] Criando/recriando roles RL_CAMPUSCRED_LEITURA e RL_CAMPUSCRED_APP...
-
 DECLARE
     PROCEDURE criar_role_seguro(p_role IN VARCHAR2) IS
         v_existe      NUMBER;
@@ -51,8 +49,6 @@ BEGIN
 END;
 /
 
-PROMPT [2/3] Concedendo privilégios mínimos para RL_CAMPUSCRED_LEITURA...
-
 -- Leitura nas 3 views analíticas
 GRANT SELECT ON campuscred.vw_atividades_lotacao       TO rl_campuscred_leitura;
 GRANT SELECT ON campuscred.vw_frequencia_participantes TO rl_campuscred_leitura;
@@ -69,8 +65,6 @@ GRANT SELECT ON campuscred.presenca            TO rl_campuscred_leitura;
 GRANT SELECT ON campuscred.certificado         TO rl_campuscred_leitura;
 GRANT SELECT ON campuscred.auditoria_inscricao TO rl_campuscred_leitura;
 GRANT SELECT ON campuscred.log_erro            TO rl_campuscred_leitura;
-
-PROMPT [3/3] Concedendo privilégios mínimos para RL_CAMPUSCRED_APP...
 
 -- Herda leitura controlada e adiciona somente execução da regra encapsulada em PL/SQL
 GRANT rl_campuscred_leitura TO rl_campuscred_app;
