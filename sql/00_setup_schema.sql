@@ -60,6 +60,4 @@ GRANT CREATE SESSION,
       CREATE PROCEDURE,
       CREATE TRIGGER
    TO campuscred;
-
-PROMPT [OK] Privilégios do esquema CAMPUSCRED concedidos com sucesso.
 EXIT 0
