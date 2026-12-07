@@ -9,8 +9,6 @@
 SET SERVEROUTPUT ON
 WHENEVER SQLERROR EXIT SQL.SQLCODE
 
-PROMPT [1/4] Criando prc_registrar_log_erro (PRAGMA AUTONOMOUS_TRANSACTION)...
-
 /*
  * Procedure : prc_registrar_log_erro
  * Propósito : Persistir erros e exceções de negócio na tabela LOG_ERRO em uma
@@ -53,8 +51,6 @@ EXCEPTION
         RAISE;
 END prc_registrar_log_erro;
 /
-
-PROMPT [2/4] Criando especificação e corpo do pacote PKG_CAMPUSCRED...
 
 /*
  * Package   : PKG_CAMPUSCRED (Especificação)
@@ -727,8 +723,6 @@ CREATE OR REPLACE PACKAGE BODY pkg_campuscred AS
 END pkg_campuscred;
 /
 
-PROMPT [3/4] Criando trigger DML TRG_INSCRICAO_AUDITORIA...
-
 /*
  * Trigger   : TRG_INSCRICAO_AUDITORIA
  * Propósito : Registrar automaticamente na tabela AUDITORIA_INSCRICAO toda
@@ -777,8 +771,6 @@ BEGIN
 END trg_inscricao_auditoria;
 /
 
-PROMPT [4/4] Validando compilação dos objetos PL/SQL (USER_ERRORS)...
-
 DECLARE
     v_erros NUMBER;
     v_owner VARCHAR2(128) := SYS_CONTEXT('USERENV', 'CURRENT_SCHEMA');
@@ -805,5 +797,3 @@ BEGIN
     END IF;
 END;
 /
-
-PROMPT [OK] 04_plsql_package.sql executado com sucesso.
