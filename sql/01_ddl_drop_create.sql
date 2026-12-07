@@ -9,8 +9,6 @@
 SET SERVEROUTPUT ON
 WHENEVER SQLERROR EXIT SQL.SQLCODE
 
-PROMPT [1/3] Removendo objetos existentes (modo seguro / reexecutável)...
-
 DECLARE
     PROCEDURE drop_if_exists(p_sql IN VARCHAR2) IS
     BEGIN
@@ -48,8 +46,6 @@ BEGIN
     DBMS_OUTPUT.PUT_LINE('[OK] Limpeza concluída.');
 END;
 /
-
-PROMPT [2/3] Criando as 10 tabelas normalizadas (3FN)...
 
 -- 1. EVENTO: Eventos acadêmicos do campus (ex.: Semana de TSI)
 CREATE TABLE evento (
@@ -241,8 +237,6 @@ CREATE TABLE log_erro (
 
 COMMENT ON TABLE log_erro IS 'Log persistente de erros gravado via PRAGMA AUTONOMOUS_TRANSACTION (sobrevive a ROLLBACK).';
 
-PROMPT [3/3] Criando índices justificados nas FKs e filtros críticos...
-
 -- Justificativa: Acelera listagem de atividades por evento e evita lock de tabela em FK
 CREATE INDEX idx_atividade_evento      ON atividade (id_evento);
 
@@ -272,5 +266,3 @@ CREATE INDEX idx_auditoria_data        ON auditoria_inscricao (registrado_em DES
 -- Justificativa: Acelera painel ao vivo de erros filtrado por origem e ordenado por ocorrência recente
 CREATE INDEX idx_log_erro_data         ON log_erro (ocorrido_em DESC);
 CREATE INDEX idx_log_erro_origem       ON log_erro (origem);
-
-PROMPT [OK] 01_ddl_drop_create.sql executado com sucesso (10 tabelas + 12 índices).
