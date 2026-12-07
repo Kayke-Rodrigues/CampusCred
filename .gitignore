@@ -18,6 +18,11 @@ __pycache__/
 sqlnet.log
 oradata/
 
+# Materiais locais de apoio/apresentacao (entregues fora do Git)
+docs/04_guia_defesa_oral.md
+docs/05_guia_deploy_oci_render.md
+docs/apresentacao_campuscred.pptx
+
 # IDE e SO
 .vscode/
 .idea/
