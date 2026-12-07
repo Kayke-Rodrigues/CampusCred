@@ -7,8 +7,6 @@ SET PAGESIZE 100
 SET LINESIZE 200
 WHENEVER SQLERROR EXIT SQL.SQLCODE
 
-PROMPT [1/2] Criando as 3 views do CampusCred...
-
 -- VIEW 1: VW_ATIVIDADES_LOTACAO
 -- Panorama em tempo real de vagas, confirmados, lista de espera e ocupação (%)
 CREATE OR REPLACE VIEW vw_atividades_lotacao AS
@@ -150,10 +148,6 @@ JOIN evento e
 JOIN palestrante pl
   ON pl.id_palestrante = a.id_palestrante;
 
-PROMPT [OK] 3 views criadas com sucesso.
-
-PROMPT [2/2] Executando as 6 consultas SQL de negócio...
-
 -- CONSULTA 1 (JOIN + Agregação GROUP BY + HAVING)
 -- Atividades com maior procura (taxa de ocupação >= 50%), exibindo confirmados
 -- e lista de espera.
@@ -276,5 +270,3 @@ LEFT OUTER JOIN inscricao i
   ON i.id_participante = pt.id_participante
 GROUP BY pt.tipo_vinculo
 ORDER BY inscricoes_confirmadas DESC, pt.tipo_vinculo;
-
-PROMPT [OK] 03_views_consultas.sql executado com sucesso.
