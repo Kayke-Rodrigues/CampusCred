@@ -8,8 +8,6 @@
 SET SERVEROUTPUT ON SIZE UNLIMITED
 WHENEVER SQLERROR EXIT SQL.SQLCODE
 
-PROMPT Executando bateria automatizada de 12 testes do CampusCred...
-
 DECLARE
     v_passados      NUMBER := 0;
     v_falhos        NUMBER := 0;
@@ -243,5 +241,3 @@ PROMPT [Log de Erros] Verificação da LOG_ERRO (persistida via Autonomous Trans
 SELECT id_log, origem, codigo_erro, SUBSTR(mensagem_erro, 1, 70) AS mensagem_resumo
   FROM log_erro
  ORDER BY id_log;
-
-PROMPT [OK] 05_testes_automatizados.sql concluído com 100% de aprovação.
